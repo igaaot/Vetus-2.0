@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="24" xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.QuartoController"
+      style="-fx-background-color: -fx-bg-main;">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+
+    <HBox spacing="18" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="Fluxo de Quartos" styleClass="label-subheader"/>
+            <Label text="Selecione um quarto, acompanhe rapidamente seus moradores e entre direto nas atividades do idoso em foco."
+                   style="-fx-text-fill: -fx-secondary; -fx-font-size: 14px;" wrapText="true"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnNovoQuarto" text="+ NOVO QUARTO" onAction="#handleNovoQuarto" styleClass="btn-primary"
+                style="-fx-font-weight: 800; -fx-padding: 10 24; -fx-background-radius: 50;"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="form-scroll">
+        <content>
+            <VBox spacing="24">
+                <HBox spacing="20">
+                    <VBox spacing="20" HBox.hgrow="ALWAYS" prefWidth="430">
+                        <VBox styleClass="stat-card" spacing="16" VBox.vgrow="ALWAYS">
+                            <VBox spacing="4">
+                                <Label text="Quartos Disponiveis" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                                <Label text="A selecao abaixo atualiza automaticamente o panorama do quarto e seus idosos."
+                                       style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+                            </VBox>
+
+                            <TableView fx:id="quartosTable" VBox.vgrow="ALWAYS" prefHeight="420">
+                                <columns>
+                                    <TableColumn fx:id="colNumero" text="QUARTO" prefWidth="120"/>
+                                    <TableColumn fx:id="colCapacidade" text="CAPACIDADE" prefWidth="120"/>
+                                    <TableColumn fx:id="colOcupacao" text="OCUPACAO" prefWidth="120"/>
+                                    <TableColumn fx:id="colStatus" text="STATUS" prefWidth="110"/>
+                                </columns>
+                            </TableView>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <HBox fx:id="botoesAdmin" spacing="10">
+                                    <Button fx:id="btnEditarQuarto" text="EDITAR" onAction="#handleEditarQuarto"
+                                            style="-fx-background-color: white; -fx-text-fill: -fx-primary; -fx-border-color: -fx-primary; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                                    <Button fx:id="btnAtivarDesativar" text="ATIVAR/DESATIVAR" onAction="#handleAtivarDesativar"
+                                            style="-fx-background-color: white; -fx-text-fill: -fx-warning; -fx-border-color: -fx-warning; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                                    <Button fx:id="btnExcluirQuarto" text="EXCLUIR" onAction="#handleExcluirQuarto" styleClass="btn-danger"/>
+                                </HBox>
+
+                                <HBox fx:id="botoesRecepcionista" spacing="10">
+                                    <Button fx:id="btnVincularIdoso" text="VINCULAR IDOSO" onAction="#handleVincularIdoso" styleClass="btn-success"/>
+                                </HBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <VBox spacing="20" HBox.hgrow="ALWAYS" prefWidth="640">
+                        <VBox styleClass="stat-card" spacing="16">
+                            <VBox spacing="4">
+                                <Label text="Visao do Quarto" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                                <Label fx:id="quartoSelecionadoTituloLabel" text="Selecione um quarto" style="-fx-font-size: 24px; -fx-font-weight: 900; -fx-text-fill: -fx-primary;"/>
+                                <Label fx:id="quartoSituacaoLabel" text="Ao selecionar um quarto, os moradores e os atalhos de trabalho aparecem aqui."
+                                       style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+                            </VBox>
+
+                            <HBox spacing="12">
+                                <VBox styleClass="summary-chip" HBox.hgrow="ALWAYS" spacing="6">
+                                    <Label text="OCUPACAO" styleClass="summary-chip-title"/>
+                                    <Label fx:id="quartoOcupacaoValorLabel" text="--" styleClass="summary-chip-value"/>
+                                </VBox>
+                                <VBox styleClass="summary-chip" HBox.hgrow="ALWAYS" spacing="6">
+                                    <Label text="CAPACIDADE" styleClass="summary-chip-title"/>
+                                    <Label fx:id="quartoCapacidadeValorLabel" text="--" styleClass="summary-chip-value"/>
+                                </VBox>
+                                <VBox styleClass="summary-chip" HBox.hgrow="ALWAYS" spacing="6">
+                                    <Label text="DISPONIBILIDADE" styleClass="summary-chip-title"/>
+                                    <Label fx:id="quartoDisponibilidadeValorLabel" text="--" styleClass="summary-chip-value"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" spacing="16">
+                            <VBox spacing="4">
+                                <Label fx:id="idososQuartoTitulo" text="Moradores do quarto" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                                <Label fx:id="idososResumoLabel" text="Nenhum quarto selecionado."
+                                       style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+                            </VBox>
+
+                            <ListView fx:id="idososQuartoList" prefHeight="210"/>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="VER DETALHES" onAction="#handleVerDetalhesIdoso"
+                                        style="-fx-background-color: white; -fx-text-fill: -fx-primary; -fx-border-color: -fx-primary; -fx-border-radius: 12; -fx-background-radius: 12;"/>
+                                <Button fx:id="btnTransferirIdoso" text="TRANSFERIR" onAction="#handleTransferirIdoso" styleClass="btn-primary"/>
+                                <Button fx:id="btnDesvincularIdoso" text="DESVINCULAR" onAction="#handleDesvincularIdoso" styleClass="btn-danger"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" spacing="16">
+                            <VBox spacing="4">
+                                <Label text="Idoso em Foco" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                                <Label fx:id="idosoSelecionadoTituloLabel" text="Selecione um idoso" style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: -fx-primary;" wrapText="true"/>
+                                <Label fx:id="idosoResumoLabel" text="Clique em um morador para ver melhor as informacoes e seguir para as atividades."
+                                       style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+                            </VBox>
+
+                            <HBox spacing="12">
+                                <VBox styleClass="summary-chip" HBox.hgrow="ALWAYS" spacing="6">
+                                    <Label text="CPF" styleClass="summary-chip-title"/>
+                                    <Label fx:id="idosoCpfLabel" text="--" styleClass="summary-chip-value" wrapText="true"/>
+                                </VBox>
+                                <VBox styleClass="summary-chip" HBox.hgrow="ALWAYS" spacing="6">
+                                    <Label text="NASCIMENTO" styleClass="summary-chip-title"/>
+                                    <Label fx:id="idosoNascimentoLabel" text="--" styleClass="summary-chip-value" wrapText="true"/>
+                                </VBox>
+                                <VBox styleClass="summary-chip" HBox.hgrow="ALWAYS" spacing="6">
+                                    <Label text="QUARTO" styleClass="summary-chip-title"/>
+                                    <Label fx:id="idosoQuartoLabel" text="--" styleClass="summary-chip-value" wrapText="true"/>
+                                </VBox>
+                            </HBox>
+
+                            <VBox spacing="8">
+                                <Label text="Observacoes gerais" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                                <TextArea fx:id="idosoObservacoesArea" prefRowCount="5" editable="false" wrapText="true"/>
+                            </VBox>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button fx:id="btnAbrirAtividadesIdoso" text="ABRIR ATIVIDADES DO IDOSO" onAction="#handleAbrirAtividadesIdoso" styleClass="btn-primary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <VBox fx:id="formContainer" styleClass="stat-card" spacing="15" visible="false" managed="false">
+                    <Label fx:id="formTitulo" text="Novo Quarto" styleClass="label-subheader" style="-fx-font-size: 18px;"/>
+                    <Separator style="-fx-opacity: 0.3;"/>
+
+                    <HBox spacing="15">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Numero do Quarto *" style="-fx-font-weight: 700; -fx-text-fill: -fx-secondary;"/>
+                            <TextField fx:id="numeroField" promptText="Ex: 101, 102, A1..." style="-fx-background-radius: 12; -fx-padding: 12;"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Capacidade Maxima *" style="-fx-font-weight: 700; -fx-text-fill: -fx-secondary;"/>
+                            <TextField fx:id="capacidadeField" promptText="Ex: 1, 2, 3..." style="-fx-background-radius: 12; -fx-padding: 12;"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="15" alignment="CENTER_RIGHT">
+                        <Button text="CANCELAR" onAction="#handleCancelar"
+                                style="-fx-background-color: white; -fx-text-fill: -fx-secondary; -fx-border-color: -fx-secondary; -fx-border-radius: 12; -fx-background-radius: 12; -fx-font-weight: 700; -fx-padding: 10 25;"/>
+                        <Button text="SALVAR" onAction="#handleSalvarQuarto" styleClass="btn-success"
+                                style="-fx-font-weight: 800; -fx-padding: 10 25; -fx-background-radius: 12;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</VBox>

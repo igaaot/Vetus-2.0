@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.DashboardNotificacoesController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="18" prefWidth="720" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="5">
+                <Label text="Central de Notificacoes" styleClass="label-subheader"/>
+                <Label fx:id="resumoLabel" text="Resumo das notificacoes" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+            </VBox>
+
+            <TableView fx:id="notificacoesTable" VBox.vgrow="ALWAYS" prefHeight="260">
+                <columns>
+                    <TableColumn fx:id="colPrioridade" text="PRIORIDADE" prefWidth="110"/>
+                    <TableColumn fx:id="colTitulo" text="TITULO" prefWidth="210"/>
+                    <TableColumn fx:id="colDescricao" text="DESCRICAO" prefWidth="390"/>
+                </columns>
+            </TableView>
+
+            <VBox styleClass="stat-card" spacing="12">
+                <HBox spacing="10">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Notificacao Selecionada" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                        <Label fx:id="detalheTituloLabel" text="Selecione uma notificacao" style="-fx-font-size: 20px; -fx-font-weight: 900; -fx-text-fill: -fx-primary;" wrapText="true"/>
+                        <Label fx:id="detalheResumoLabel" text="Ao clicar em uma linha, o texto completo aparece aqui sem corte."
+                               style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+                    </VBox>
+                    <Label fx:id="detalhePrioridadeLabel" text="Prioridade --" style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: -fx-secondary;"/>
+                </HBox>
+
+                <VBox spacing="8">
+                    <Label text="Descricao completa" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                    <TextArea fx:id="detalheDescricaoArea" editable="false" wrapText="true" prefRowCount="6" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.UsuarioFormController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="16" prefWidth="420" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label fx:id="formTitulo" text="Novo Usuário" styleClass="label-subheader"/>
+            <Label text="Complete os dados abaixo para cadastrar ou editar um usuário da equipe."
+                   wrapText="true" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;"/>
+
+            <VBox spacing="6">
+                <Label text="Nome completo" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                <TextField fx:id="nomeField" promptText="Ex.: Maria Oliveira" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="E-mail corporativo" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                <TextField fx:id="emailField" promptText="usuario@vetus.com.br" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Perfil" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                <ComboBox fx:id="perfilComboBox" promptText="Selecione um perfil" maxWidth="Infinity"/>
+            </VBox>
+
+            <CheckBox fx:id="alterarSenhaCheckBox" text="Alterar senha deste usuário"
+                      onAction="#handleAlterarSenhaToggle" visible="false" managed="false"/>
+
+            <Label fx:id="senhaHintLabel" text="Defina a senha inicial do usuário."
+                   wrapText="true" style="-fx-text-fill: -fx-secondary; -fx-font-size: 12px;"/>
+
+            <VBox spacing="6">
+                <Label text="Senha" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                <PasswordField fx:id="senhaField" promptText="Mínimo de 6 caracteres" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Confirmar senha" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                <PasswordField fx:id="confirmarSenhaField" promptText="Repita a senha" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>

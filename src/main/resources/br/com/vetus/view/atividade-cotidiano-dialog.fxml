@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.AtividadeCotidianoDialogController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="18" prefWidth="460" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="5">
+                <Label text="Trocar Cotidiano" styleClass="label-subheader"/>
+                <Label fx:id="resumoLabel" text="Selecione o idoso para carregar o cotidiano."
+                       wrapText="true" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label text="Idoso" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                <ComboBox fx:id="idosoComboBox" promptText="Selecione o idoso" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>

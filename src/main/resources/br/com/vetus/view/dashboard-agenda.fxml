@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.DashboardAgendaController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="18" prefWidth="760" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="5">
+                <Label text="Agenda Completa do Dia" styleClass="label-subheader"/>
+                <Label fx:id="resumoLabel" text="Resumo da agenda" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <TableView fx:id="agendaTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colHorario" text="HORARIO" prefWidth="110"/>
+                    <TableColumn fx:id="colCategoria" text="TIPO" prefWidth="120"/>
+                    <TableColumn fx:id="colIdoso" text="IDOSO" prefWidth="210"/>
+                    <TableColumn fx:id="colDescricao" text="DESCRICAO" prefWidth="320"/>
+                    <TableColumn fx:id="colStatus" text="STATUS" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </content>
+</DialogPane>

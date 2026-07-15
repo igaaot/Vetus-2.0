@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="24" xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.AtividadeController"
+      style="-fx-background-color: -fx-bg-main;">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+
+    <HBox spacing="18" alignment="CENTER_LEFT">
+        <VBox spacing="4">
+            <Label text="Gestao de Atividades" styleClass="label-subheader"/>
+            <Label text="Acompanhe um idoso por vez, troque o cotidiano em foco e ajuste a rotina diaria com mais espaco na tela."
+                   style="-fx-text-fill: -fx-secondary; -fx-font-size: 14px;" wrapText="true"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="ATUALIZAR" onAction="#handleAtualizarListas" styleClass="btn-primary"
+                style="-fx-font-weight: 800; -fx-padding: 10 20; -fx-background-radius: 50;"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" styleClass="form-scroll" VBox.vgrow="ALWAYS">
+        <content>
+            <VBox spacing="20">
+                <VBox styleClass="stat-card" spacing="16">
+                    <HBox spacing="18" alignment="CENTER_LEFT">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Cotidiano em Foco" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                            <Label fx:id="idosoSelecionadoLabel" text="Nenhum idoso selecionado"
+                                   style="-fx-font-size: 22px; -fx-font-weight: 900; -fx-text-fill: -fx-primary;"/>
+                            <Label fx:id="contextoCotidianoLabel" text="Selecione um idoso para visualizar sua rotina."
+                                   wrapText="true" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;"/>
+                        </VBox>
+                        <VBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="TROCAR COTIDIANO" onAction="#handleTrocarCotidiano" styleClass="btn-primary"/>
+                            <Button fx:id="gerarHojeButton" text="GERAR HOJE" onAction="#handleGerarHoje" styleClass="btn-primary"
+                                    style="-fx-background-color: white; -fx-text-fill: -fx-primary; -fx-border-color: -fx-primary; -fx-border-radius: 12;"/>
+                            <Button fx:id="exportarAgendaButton" text="EXPORTAR AGENDA PDF" onAction="#handleExportarAgenda" styleClass="btn-success"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox fx:id="padraoEditorSection" styleClass="stat-card" spacing="16">
+                    <Label text="Cotidiano Padrao Reutilizavel" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                    <GridPane hgap="14" vgap="14">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="18"/>
+                            <ColumnConstraints percentWidth="32"/>
+                            <ColumnConstraints percentWidth="18"/>
+                            <ColumnConstraints percentWidth="32"/>
+                        </columnConstraints>
+
+                        <Label text="Cotidiano"/>
+                        <ComboBox fx:id="cotidianoPadraoCombo" promptText="Selecione um cotidiano cadastrado"
+                                  GridPane.columnIndex="1" maxWidth="1.7976931348623157E308"/>
+                        <Label text="Contexto" GridPane.columnIndex="2"/>
+                        <Label fx:id="permissaoCotidianoLabel" text="Edite um slot ja existente e escolha se a mudanca vale para todos ou so para o idoso atual." GridPane.columnIndex="3"
+                               style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+
+                        <Label text="Faixa valida" GridPane.rowIndex="1"/>
+                        <Label fx:id="faixaHorarioLabel" text="Selecione um cotidiano para editar." GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1"
+                               style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+
+                        <Label text="Horario" GridPane.rowIndex="2"/>
+                        <TextField fx:id="horarioPadraoField" promptText="HH:mm" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="1.7976931348623157E308"/>
+
+                        <Label text="Descricao" GridPane.rowIndex="3"/>
+                        <TextField fx:id="descricaoPadraoField" promptText="Ex.: Cafe da manha assistido" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3"
+                                   maxWidth="1.7976931348623157E308"/>
+                        <CheckBox fx:id="aplicarTodosCheck" text="Aplicar este padrao a todos os idosos" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4"/>
+                    </GridPane>
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button fx:id="atualizarPadraoButton" text="ATUALIZAR PADRAO" onAction="#handleSalvar" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+
+                <VBox fx:id="padroesTableSection" styleClass="stat-card" spacing="16">
+                    <Label text="Padroes do Cotidiano Selecionado" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                    <TableView fx:id="padroesTable" prefHeight="220">
+                        <columns>
+                            <TableColumn fx:id="colPadraoIdoso" text="ABRANGENCIA" prefWidth="220"/>
+                            <TableColumn fx:id="colPadraoHorario" text="HORARIO" prefWidth="120"/>
+                            <TableColumn fx:id="colPadraoDescricao" text="DESCRICAO" prefWidth="420"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox styleClass="stat-card" spacing="16">
+                    <Label text="Cotidiano Diario do Idoso" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                    <TableView fx:id="atividadesHojeTable" prefHeight="250">
+                        <columns>
+                            <TableColumn fx:id="colHojeHorario" text="HORARIO" prefWidth="100"/>
+                            <TableColumn fx:id="colHojeIdoso" text="IDOSO" prefWidth="180"/>
+                            <TableColumn fx:id="colHojeDescricao" text="DESCRICAO" prefWidth="320"/>
+                            <TableColumn fx:id="colHojeStatus" text="STATUS" prefWidth="120"/>
+                            <TableColumn fx:id="colHojeResponsavel" text="RESPONSAVEL" prefWidth="180"/>
+                        </columns>
+                    </TableView>
+                    <GridPane hgap="14" vgap="14">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="18"/>
+                            <ColumnConstraints percentWidth="32"/>
+                            <ColumnConstraints percentWidth="18"/>
+                            <ColumnConstraints percentWidth="32"/>
+                        </columnConstraints>
+
+                        <Label text="Ajuste descricao"/>
+                        <TextField fx:id="ajusteDescricaoField" promptText="Altere apenas a atividade do dia atual" GridPane.columnIndex="1" maxWidth="1.7976931348623157E308"/>
+                        <Label text="Ajuste horario" GridPane.columnIndex="2"/>
+                        <TextField fx:id="ajusteHorarioField" promptText="HH:mm" GridPane.columnIndex="3" maxWidth="1.7976931348623157E308"/>
+                    </GridPane>
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button fx:id="marcarRealizadaButton" text="MARCAR REALIZADA" onAction="#handleMarcarRealizada" styleClass="btn-success"/>
+                        <Button fx:id="marcarPendenteButton" text="MARCAR PENDENTE" onAction="#handleMarcarPendente" styleClass="btn-danger"
+                                style="-fx-background-color: #f59e0b; -fx-text-fill: white;"/>
+                        <Button fx:id="ajustarDiaAtualButton" text="AJUSTAR DIA ATUAL" onAction="#handleAjustarDiaAtual" styleClass="btn-primary"/>
+                    </HBox>
+                </VBox>
+
+                <VBox fx:id="historicoSection" styleClass="stat-card" spacing="16">
+                    <Label text="Historico das Atividades" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                    <TableView fx:id="historicoTable" prefHeight="260">
+                        <columns>
+                            <TableColumn fx:id="colHistoricoData" text="DATA" prefWidth="100"/>
+                            <TableColumn fx:id="colHistoricoIdoso" text="IDOSO" prefWidth="170"/>
+                            <TableColumn fx:id="colHistoricoHorario" text="HORARIO" prefWidth="100"/>
+                            <TableColumn fx:id="colHistoricoDescricao" text="DESCRICAO" prefWidth="310"/>
+                            <TableColumn fx:id="colHistoricoStatus" text="STATUS" prefWidth="120"/>
+                            <TableColumn fx:id="colHistoricoResponsavel" text="RESPONSAVEL" prefWidth="180"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</VBox>

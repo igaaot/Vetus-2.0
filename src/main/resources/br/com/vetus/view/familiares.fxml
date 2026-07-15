@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="30" xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.FamiliarController"
+      style="-fx-background-color: -fx-bg-main;">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="Gestão de Familiares" styleClass="label-subheader"/>
+            <Label text="Organize os contatos de apoio vinculados a cada residente." style="-fx-text-fill: -fx-secondary; -fx-font-size: 14px;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Label text="Idoso:" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary; -fx-font-size: 15px;"/>
+            <ComboBox fx:id="idosoComboBox" promptText="Selecione um idoso..." style="-fx-pref-width: 300; -fx-background-radius: 50; -fx-padding: 5 15;"/>
+        </HBox>
+    </HBox>
+
+    <VBox styleClass="stat-card" VBox.vgrow="ALWAYS" spacing="20">
+        <TableView fx:id="familiaresTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNome" text="NOME COMPLETO" prefWidth="240"/>
+                <TableColumn fx:id="colTelefone" text="TELEFONE" prefWidth="160"/>
+                <TableColumn fx:id="colEmail" text="E-MAIL" prefWidth="250"/>
+                <TableColumn fx:id="colParentesco" text="PARENTESCO" prefWidth="160"/>
+                <TableColumn fx:id="colIdoso" text="IDOSO VINCULADO" prefWidth="220"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="15" alignment="CENTER_RIGHT">
+            <Button fx:id="btnNovo" text="+ NOVO FAMILIAR" onAction="#handleNovoFamiliar" styleClass="btn-primary"
+                    style="-fx-font-weight: 800; -fx-padding: 10 25; -fx-background-radius: 50;"/>
+            <Button fx:id="btnEditar" text="EDITAR" onAction="#handleEditarFamiliar" styleClass="btn-primary"
+                    style="-fx-background-color: white; -fx-text-fill: -fx-primary; -fx-border-color: -fx-primary; -fx-border-radius: 12;"/>
+            <Button fx:id="btnExcluir" text="EXCLUIR" onAction="#handleExcluirFamiliar" styleClass="btn-danger"
+                    style="-fx-background-radius: 12;"/>
+        </HBox>
+    </VBox>
+</VBox>

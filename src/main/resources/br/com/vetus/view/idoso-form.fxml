@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.IdosoFormController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="18" prefWidth="500" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="5">
+                <Label fx:id="formTitulo" text="Cadastrar Novo Idoso" styleClass="label-subheader"/>
+                <Label text="Registre os dados essenciais do residente de forma clara e segura."
+                       wrapText="true" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Nome completo" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                    <TextField fx:id="nomeField" promptText="Ex.: Maria de Souza"/>
+                </VBox>
+
+                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="CPF" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                    <TextField fx:id="cpfField" promptText="000.000.000-00"/>
+                </VBox>
+
+                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Data de nascimento" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <DatePicker fx:id="dataNascimentoField" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="anoNascimentoCombo" promptText="Ano rapido" prefWidth="150"/>
+                    </HBox>
+                    <Label text="Use o ano rapido para ir direto a datas antigas sem clicar mes por mes."
+                           wrapText="true" style="-fx-text-fill: -fx-secondary; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Quarto" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                    <ComboBox fx:id="quartoComboBox" promptText="Sem quarto vinculado" maxWidth="Infinity"/>
+                </VBox>
+            </GridPane>
+
+            <VBox spacing="8">
+                <Label text="Observações gerais" style="-fx-font-weight: 700; -fx-text-fill: -fx-primary-dark;"/>
+                <TextArea fx:id="observacoesField" promptText="Informações importantes sobre cuidados, rotina ou observações gerais..."
+                          prefRowCount="6" wrapText="true"/>
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>

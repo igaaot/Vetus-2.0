@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.OcorrenciaMedicacaoDialogController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="18" prefWidth="860" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="4">
+                <Label text="Intercorrencias de Medicacao" styleClass="label-subheader"/>
+                <Label fx:id="resumoLabel"
+                       text="Acompanhe atrasos, cancelamentos e doses resolvidas com justificativa."
+                       style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+            </VBox>
+
+            <VBox styleClass="stat-card" spacing="14">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Resumo da lista" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Selecione uma linha para ver a justificativa completa"
+                           style="-fx-text-fill: -fx-secondary; -fx-font-size: 12px; -fx-font-weight: 700;"/>
+                </HBox>
+
+                <TableView fx:id="intercorrenciasTable" VBox.vgrow="ALWAYS" prefHeight="280">
+                    <columns>
+                        <TableColumn fx:id="colData" text="DATA" prefWidth="110"/>
+                        <TableColumn fx:id="colIdoso" text="IDOSO" prefWidth="180"/>
+                        <TableColumn fx:id="colMedicamento" text="MEDICAMENTO" prefWidth="240"/>
+                        <TableColumn fx:id="colStatus" text="STATUS" prefWidth="160"/>
+                        <TableColumn fx:id="colHorario" text="PREVISTO / REAL" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox styleClass="stat-card" spacing="12">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Leitura da Intercorrencia" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                        <Label fx:id="detalheTituloLabel" text="Selecione uma intercorrencia"
+                               style="-fx-font-size: 20px; -fx-font-weight: 900; -fx-text-fill: -fx-primary;" wrapText="true"/>
+                        <Label fx:id="detalheMetaLabel"
+                               text="Ao clicar em uma linha, a justificativa completa aparece aqui."
+                               style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;" wrapText="true"/>
+                    </VBox>
+                    <Label fx:id="detalheStatusLabel" text="Status --"
+                           style="-fx-font-size: 13px; -fx-font-weight: 800; -fx-text-fill: -fx-secondary;"/>
+                </HBox>
+
+                <VBox spacing="8">
+                    <Label text="Justificativa completa"
+                           style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                    <TextArea fx:id="detalheJustificativaArea"
+                              editable="false"
+                              wrapText="true"
+                              prefRowCount="7"
+                              style="-fx-font-size: 14px; -fx-control-inner-background: rgba(255,255,255,0.95);"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>

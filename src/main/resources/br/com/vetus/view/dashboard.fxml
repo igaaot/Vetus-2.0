@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.DashboardController"
+            prefWidth="1200" prefHeight="800" style="-fx-background-color: -fx-bg-main;">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+
+    <left>
+        <VBox prefWidth="280" styleClass="sidebar" spacing="10">
+            <padding>
+                <Insets top="40" right="15" bottom="40" left="15"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="15">
+                <Label text="VETUS" style="-fx-text-fill: white; -fx-font-size: 36px; -fx-font-weight: 900; -fx-letter-spacing: 2px;"/>
+                <VBox alignment="CENTER" spacing="5" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 15; -fx-padding: 15;">
+                    <Label fx:id="usuarioNomeLabel" text="Usuário Logado" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: 800;"/>
+                    <Label fx:id="perfilLabel" text="ADMINISTRADOR" style="-fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 12px; -fx-font-weight: 700;"/>
+                </VBox>
+            </VBox>
+
+            <Region prefHeight="40"/>
+
+            <VBox fx:id="menuContainer" spacing="8" VBox.vgrow="ALWAYS"/>
+
+            <Button text="Sair do Sistema" onAction="#handleLogout" maxWidth="Infinity" styleClass="btn-danger"
+                    style="-fx-font-weight: 800; -fx-padding: 15; -fx-background-radius: 15;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="30">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox spacing="5">
+                    <Label fx:id="tituloPaginaLabel" text="Dashboard Principal" styleClass="label-header"/>
+                    <Label text="Bem-vindo ao centro de controle da instituição." style="-fx-text-fill: -fx-secondary; -fx-font-size: 16px;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnNotificacoes" text="Notificações" onAction="#handleNotificacoes"
+                        style="-fx-background-color: white; -fx-background-radius: 50; -fx-padding: 10 20; -fx-border-color: #e2e8f0; -fx-border-radius: 50;"/>
+            </HBox>
+
+            <Separator style="-fx-opacity: 0.5;"/>
+
+            <StackPane fx:id="conteudoPrincipal" VBox.vgrow="ALWAYS">
+                <VBox spacing="35">
+                    <HBox spacing="25">
+                        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="10">
+                            <Label text="Quartos Ocupados" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                            <HBox alignment="BOTTOM_LEFT" spacing="10">
+                                <Label fx:id="quartosOcupadosLabel" text="00" style="-fx-font-size: 42px; -fx-font-weight: 900; -fx-text-fill: -fx-primary;"/>
+                            </HBox>
+                            <Label text="Quartos com pelo menos um residente ativo." style="-fx-text-fill: -fx-secondary; -fx-font-size: 12px;"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="10">
+                            <Label text="Total de Idosos" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                            <Label fx:id="totalIdososLabel" text="00" style="-fx-font-size: 42px; -fx-font-weight: 900; -fx-text-fill: -fx-primary;"/>
+                            <Label text="Residentes cadastrados no sistema." style="-fx-text-fill: -fx-secondary; -fx-font-size: 12px;"/>
+                        </VBox>
+
+                        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" spacing="10" style="-fx-border-color: -fx-danger; -fx-border-width: 0 0 0 5;">
+                            <Label text="Medicamentos Atrasados" style="-fx-text-fill: -fx-danger; -fx-font-weight: 700;"/>
+                            <Label fx:id="medicamentosAtrasadosLabel" text="00" style="-fx-font-size: 42px; -fx-font-weight: 900; -fx-text-fill: -fx-danger;"/>
+                            <Label text="Pendências registradas para a data de hoje." style="-fx-text-fill: -fx-danger; -fx-font-size: 12px; -fx-font-weight: 700;"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox styleClass="stat-card" VBox.vgrow="ALWAYS" spacing="20">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Agenda de Atividades do Dia" styleClass="label-subheader"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="btnAgendaCompleta" text="Ver Agenda Completa" onAction="#handleAgendaCompleta"
+                                    styleClass="btn-primary" style="-fx-font-size: 12px; -fx-padding: 8 15;"/>
+                        </HBox>
+
+                        <TableView fx:id="atividadesDiaTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colHorario" text="HORÁRIO" prefWidth="120"/>
+                                <TableColumn fx:id="colIdoso" text="IDOSO" prefWidth="250"/>
+                                <TableColumn fx:id="colDescricao" text="ATIVIDADE" prefWidth="420"/>
+                                <TableColumn fx:id="colStatus" text="STATUS" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </StackPane>
+        </VBox>
+    </center>
+</BorderPane>

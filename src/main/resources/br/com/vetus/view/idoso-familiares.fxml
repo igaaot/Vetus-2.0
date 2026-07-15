@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.IdosoFamiliaresController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="18" prefWidth="660" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="5">
+                <Label fx:id="tituloLabel" text="Rede de apoio" styleClass="label-subheader"/>
+                <Label fx:id="resumoLabel" text="Resumo de familiares" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <TableView fx:id="familiaresTable" VBox.vgrow="ALWAYS" styleClass="usuarios-table">
+                <columns>
+                    <TableColumn fx:id="colNome" text="NOME" prefWidth="180"/>
+                    <TableColumn fx:id="colParentesco" text="PARENTESCO" prefWidth="130"/>
+                    <TableColumn fx:id="colTelefone" text="TELEFONE" prefWidth="150"/>
+                    <TableColumn fx:id="colEmail" text="E-MAIL" prefWidth="220"/>
+                </columns>
+            </TableView>
+
+            <VBox fx:id="vazioContainer" alignment="CENTER" spacing="10" visible="false" managed="false"
+                  styleClass="stat-card">
+                <Label text="Nenhum familiar cadastrado" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary;"/>
+                <Label text="Use a tela de Familiares no menu para cadastrar a rede de apoio deste residente."
+                       wrapText="true" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px;"/>
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>

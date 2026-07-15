@@ -1,0 +1,17 @@
+target/
+logs/
+*.log
+
+.idea/
+.settings/
+.classpath
+.factorypath
+.project
+
+data/*.db
+data/*.mv.db
+data/*.trace.db
+data/*.lock.db
+
+relatorios/*.pdf
+*.lnk

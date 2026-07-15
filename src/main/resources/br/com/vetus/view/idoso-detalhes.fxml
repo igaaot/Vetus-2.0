@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns:fx="http://javafx.com/fxml" fx:controller="br.com.vetus.controller.IdosoDetalhesController">
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+    <content>
+        <VBox spacing="18" style="-fx-background-color: -fx-bg-main;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <VBox spacing="5">
+                <Label fx:id="nomeLabel" text="Nome do idoso" styleClass="label-subheader"/>
+                <Label fx:id="statusQuartoLabel" text="Acomodação" style="-fx-text-fill: -fx-secondary; -fx-font-size: 13px; -fx-font-weight: 700;"/>
+            </VBox>
+
+            <HBox spacing="16">
+                <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="CPF" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                    <Label fx:id="cpfLabel" text="000.000.000-00" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                </VBox>
+                <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="Nascimento" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                    <Label fx:id="nascimentoLabel" text="01/01/1940" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                </VBox>
+                <VBox spacing="8" HBox.hgrow="ALWAYS" styleClass="stat-card">
+                    <Label text="Acomodação" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                    <Label fx:id="quartoLabel" text="Quarto 101" style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-text-fill: -fx-primary-dark;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="8" styleClass="stat-card">
+                <Label text="Observações" style="-fx-text-fill: -fx-secondary; -fx-font-weight: 700;"/>
+                <TextArea fx:id="observacoesArea" editable="false" wrapText="true" prefRowCount="8"/>
+                <HBox alignment="CENTER_RIGHT">
+                    <Button fx:id="salvarObservacoesButton" text="SALVAR OBSERVAÇÕES" onAction="#handleSalvarObservacoes" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>
